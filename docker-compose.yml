@@ -27,5 +27,11 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  # Vector database for the semantic cache. Dashboard: http://localhost:6333/dashboard
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports:
+      - "127.0.0.1:6333:6333"
+
 volumes:
   postgres_data:
